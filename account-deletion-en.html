@@ -41,7 +41,7 @@
     <span class="lang"><a href="account-deletion.html">Русская версия</a></span>
     <h1>Account and data deletion</h1>
     <p class="meta">The “Muallim — учитель арабского” app on Google Play and “Mudarris” on the App Store ·
-    developer hikmalogic (individual developer) · revised October 3, 2026</p>
+    developer hikmalogic (individual developer) · revised October 23, 2026</p>
   </header>
 
   <h2>1. Delete in the app</h2>
@@ -80,9 +80,14 @@
     <li>learning and vocabulary progress;</li>
     <li>exercise answers, transcripts of voice lessons with the teacher, and the teacher’s notes about you;</li>
     <li>your reports about errors in the learning materials;</li>
-    <li>minutes: the balance, top-ups and session history — without a refund;</li>
+    <li>minutes: the balance, grants, top-ups and deductions, minutes reserved during lessons
+    and session history — without a refund;</li>
+    <li>subscription details, purchase history in our database, subscription events from RevenueCat
+    and the store country;</li>
     <li>records of activation code attempts made with your address (the address is stored there as a hash);</li>
     <li>sign-in records in the authentication service log;</li>
+    <li>the customer record in RevenueCat: we request its deletion, and RevenueCat processes it
+    asynchronously on its side;</li>
     <li>on the device where you deleted the account — saved progress and the signed-in session.</li>
   </ul>
 
@@ -90,6 +95,10 @@
   <ul>
     <li>Redeemed activation codes stay redeemed so that they cannot be entered again; their link to
     you is removed.</li>
+    <li>The one-way key of your email address from the free-minutes log (an HMAC digest; the address
+    cannot be recovered from it) — for 24 months after the minutes were granted: it prevents free
+    minutes from being granted again to the same address, so it is not erased when the account is
+    deleted. The key exists only if you were granted free minutes.</li>
     <li>An anonymized record that a deletion happened: the date, the method (in the app or by
     email) and counts of what was deleted — with no address or account number.</li>
     <li>Other devices where you signed in, and device backups (Google, iCloud), keep a copy of the
@@ -105,19 +114,29 @@
     <li><strong>LiveKit</strong> (voice connection): during a conversation, audio and the text of
     utterances pass through it in real time; the account number, room names and session metadata,
     including the teacher’s notes, stay with LiveKit under its rules.</li>
-    <li>Speech recognition and synthesis services (<strong>Deepgram</strong>, <strong>Microsoft Azure</strong>,
-    <strong>ElevenLabs</strong>; <strong>Groq</strong> if speech recognition through it is enabled),
+    <li>Speech recognition and synthesis services (<strong>Soniox</strong>, <strong>Deepgram</strong>,
+    <strong>Microsoft Azure</strong>; <strong>Groq</strong> if speech recognition through it is enabled),
     pronunciation assessment (<strong>Microsoft Azure</strong> — voice
     recordings from exercises), the teacher’s replies and exercise checking (<strong>Google Gemini</strong> —
     utterances, exercise answers, the teacher’s notes) — under those services’ rules. Your email
     address is never sent to them. During a conversation, audio is streamed in real time.</li>
+    <li><strong>RevenueCat</strong> (subscription tracking): the user identifier (a random uuid, not
+    your email) and purchase details from the store. When you delete your account, we ask RevenueCat
+    to delete the customer record, and it processes this asynchronously on its side; if the request
+    does not get through (for example, because of a connection failure), the record stays with
+    RevenueCat under its rules.</li>
   </ul>
+  <p>Provider roles and processing regions — see section 2 of the <a href="en.html">privacy
+  policy</a>.</p>
 
   <h2>6. Purchases and subscriptions</h2>
-  <p class="note">If you bought minutes or a subscription through the App Store, Google Play or a
-  payment service (for example, an activation code), the purchase history is kept by them under
-  their rules — we cannot delete it. Deleting your account does not cancel a store subscription:
-  cancel it in the App Store or Google Play settings.</p>
+  <p class="note"><strong>Deleting your account does not cancel the store subscription</strong>:
+  cancel it yourself in Google Play (or the App Store), otherwise charges will continue. Minutes,
+  purchase history in our database and subscription events are deleted with the account; we ask
+  RevenueCat to delete the customer record (processed asynchronously on their side). If you bought
+  minutes or a subscription through the App Store, Google Play or a payment service (for example,
+  an activation code), the purchase history is kept by them under their rules — we cannot delete
+  it. More about purchases — see section 3 of the <a href="en.html">privacy policy</a>.</p>
 
   <h2>7. Contact</h2>
   <p>Questions about deletion and data: <strong>hikmalogic@gmail.com</strong>.
