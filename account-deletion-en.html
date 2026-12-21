@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muallim — Account deletion</title>
+  <title>Muzna — Account deletion</title>
   <style>
     :root { color-scheme: light; }
     body {
@@ -28,6 +28,10 @@
     h1 { font-size: 26px; margin: 8px 0 4px; color: #064E3B; }
     .meta { color: #5b6d64; font-size: 14px; margin: 0; }
     h2 { font-size: 19px; margin-top: 32px; color: #064E3B; }
+    h3 { font-size: 16px; margin: 20px 0 4px; color: #064E3B; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { border: 1px solid #cfe0d8; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #eaf3ef; }
     ul, ol { padding-left: 22px; }
     li { margin-bottom: 6px; }
     a { color: #0a6e54; }
@@ -39,10 +43,10 @@
 <div class="page">
   <header>
     <span class="lang"><a href="account-deletion.html">Русская версия</a></span>
-    <h1>Account and data deletion</h1>
-    <p class="meta">The “Muallim — учитель арабского” app on Google Play and “Mudarris” on the App Store ·
-    developer hikmalogic (individual developer) · revised October 23, 2026</p>
+    <h1>Muzna: account and data deletion</h1>
+    <p class="meta">The Muzna app (formerly Mudarris and Muallim) on Google Play and the App Store · developer Hikmalogic (individual developer) · revised December 21, 2026</p>
   </header>
+
 
   <h2>1. Delete in the app</h2>
   <p>The app interface is in Russian; button labels are given in quotes with a translation.</p>
@@ -52,98 +56,62 @@
     <li>Enter your account password and the word <strong>УДАЛИТЬ</strong> (DELETE).</li>
     <li>Tap «Удалить аккаунт навсегда» (Delete account permanently).</li>
   </ol>
-  <p>Your account and data are deleted immediately; the app shows «Аккаунт удалён»
-  (Account deleted) and returns to the sign-in screen. A deleted account cannot be restored.</p>
-  <p>If the connection drops during deletion, the app tells you that the result is unknown.
-  Repeat the deletion once you are back online — repeating is safe; the app will also re-check
-  the result on its next launch. If you can no longer sign in to the account, it has been
-  deleted. If the app cannot check the result, clear the app’s data in your phone settings (or
-  delete the app) — this also erases the progress saved on the device.</p>
+  <p>Your account and data are deleted immediately; the app shows «Аккаунт удалён» (Account deleted) and returns to the sign-in screen. A deleted account cannot be restored.</p>
+  <p>If the connection drops during deletion, the app tells you that the result is unknown. Repeat the deletion once you are back online — repeating is safe; the app will also re-check the result on its next launch. If you can no longer sign in to the account, it has been deleted. If the app cannot check the result, clear the app’s data in your phone settings (or delete the app) — this also erases the progress saved on the device.</p>
 
   <h2>2. Delete without the app — by email</h2>
   <p>This also works if you do not remember your password.</p>
   <ol>
-    <li>Email <strong>hikmalogic@gmail.com</strong> from the address your account is registered
-    with, subject “Account deletion”.</li>
-    <li>We will reply to the account address with a confirmation code. Send it back in your reply —
-    this proves the request comes from the owner of the address. We do not accept requests sent
-    from other addresses: please write from your account address.</li>
-    <li>We will delete the account the same way the app does, no later than 30 days after your
-    email with the code, and confirm the deletion by reply.</li>
+    <li>Email <strong>hikmalogic@gmail.com</strong> from the address your account is registered with, subject “Account deletion”.</li>
+    <li>We will reply to the account address with a confirmation code. Send it back in your reply — this proves the request comes from the owner of the address. We do not accept requests sent from other addresses: please write from your account address.</li>
+    <li>We will delete the account the same way the app does, no later than 30 days after your email with the code, and confirm the deletion by reply.</li>
   </ol>
   <p>We keep deletion correspondence for no longer than 30 days after our reply.</p>
 
   <h2>3. What is deleted</h2>
   <ul>
-    <li>the account: email address, password (stored only as a cryptographic hash), display name
-    and language level;</li>
+    <li>the account: email address, password (stored only as a cryptographic hash), display name and language level;</li>
     <li>learning and vocabulary progress;</li>
-    <li>exercise answers, transcripts of voice lessons with the teacher, and the teacher’s notes about you;</li>
+    <li>exercise answers and pronunciation task results;</li>
+    <li>transcripts of voice lessons in the «Учёба» (Study) section and the teacher’s notes about you;</li>
     <li>your reports about errors in the learning materials;</li>
-    <li>minutes: the balance, grants, top-ups and deductions, minutes reserved during lessons
-    and session history — without a refund;</li>
-    <li>subscription details, purchase history in our database, subscription events from RevenueCat
-    and the store country;</li>
-    <li>records of activation code attempts made with your address (the address is stored there as a hash);</li>
-    <li>sign-in records in the authentication service log;</li>
-    <li>the customer record in RevenueCat: we request its deletion, and RevenueCat processes it
-    asynchronously on its side;</li>
+    <li>minutes: the balance, grants, top-ups and deductions, minutes reserved during lessons and session history — without a refund;</li>
+    <li>subscription details, purchase history in our database, subscription events from RevenueCat and the store country;</li>
+    <li>sign-in sessions (time, IP address, app and device details);</li>
+    <li>the customer record in RevenueCat: we request its deletion, and RevenueCat processes it asynchronously on its side;</li>
     <li>on the device where you deleted the account — saved progress and the signed-in session.</li>
   </ul>
 
   <h2>4. What is kept and why</h2>
   <ul>
-    <li>Redeemed activation codes stay redeemed so that they cannot be entered again; their link to
-    you is removed.</li>
-    <li>The one-way key of your email address from the free-minutes log (an HMAC digest; the address
-    cannot be recovered from it) — for 24 months after the minutes were granted: it prevents free
-    minutes from being granted again to the same address, so it is not erased when the account is
-    deleted. The key exists only if you were granted free minutes.</li>
-    <li>An anonymized record that a deletion happened: the date, the method (in the app or by
-    email) and counts of what was deleted — with no address or account number.</li>
-    <li>Other devices where you signed in, and device backups (Google, iCloud), keep a copy of the
-    progress until you delete the app or its data there. Sign-in on those devices stops working.</li>
-    <li>Logs of the voice teacher server (they may contain lesson utterances with the account number,
-    but no email address) are not cleared immediately: they are overwritten as they fill up.</li>
-    <li>Technical logs of the hosting platform (Supabase) are kept for the period set by the provider.
-    We do not make separate database backups.</li>
+    <li>The one-way key of your email address from the free-minutes log (an HMAC digest; the address cannot be recovered from it) — for 24 months after the minutes were granted: it prevents free minutes from being granted again to the same address, so it is not erased when the account is deleted. The key exists only if you were granted free minutes.</li>
+    <li>An anonymized record that a deletion happened: the date, the method (in the app or by email) and counts of what was deleted — with no address or account number.</li>
+    <li>The voice teacher server log (utterances from lessons and conversations with the account number, but no email address) is not cleared immediately: entries stay until the current log file is replaced by a new one (when it reaches 50 MB or when the server is updated), plus 30 days after that, and then the file is deleted automatically. So some entries may be kept longer than 30 days.</li>
+    <li>Technical logs of the hosting platform (Supabase) are kept for the period set by the provider. We do not make separate database backups.</li>
+    <li>Other devices where you signed in keep the progress saved there until you delete the app or its data on them; sign-in on those devices stops working.</li>
+    <li>Phone backups. On Android, cloud backup of the app’s data is turned off, but when you transfer data from an old Android phone to a new one, the app’s data may be copied. On iPhone, a copy of the app’s data may remain in a device backup (in iCloud or on a computer) until you delete it. These copies are kept by you: we cannot see or delete them, and a deleted account cannot be restored from them.</li>
+    <li>Emails you sent us: deletion correspondence is kept for no longer than 30 days after our reply (section 2); other emails are kept for as long as needed to handle your request.</li>
   </ul>
 
   <h2>5. What was shared with services and stays with them</h2>
   <ul>
-    <li><strong>LiveKit</strong> (voice connection): during a conversation, audio and the text of
-    utterances pass through it in real time; the account number, room names and session metadata,
-    including the teacher’s notes, stay with LiveKit under its rules.</li>
-    <li>Speech recognition and synthesis services (<strong>Soniox</strong>, <strong>Deepgram</strong>,
-    <strong>Microsoft Azure</strong>; <strong>Groq</strong> if speech recognition through it is enabled),
-    pronunciation assessment (<strong>Microsoft Azure</strong> — voice
-    recordings from exercises), the teacher’s replies and exercise checking (<strong>Google Gemini</strong> —
-    utterances, exercise answers, the teacher’s notes) — under those services’ rules. Your email
-    address is never sent to them. During a conversation, audio is streamed in real time.</li>
-    <li><strong>RevenueCat</strong> (subscription tracking): the user identifier (a random uuid, not
-    your email) and purchase details from the store. When you delete your account, we ask RevenueCat
-    to delete the customer record, and it processes this asynchronously on its side; if the request
-    does not get through (for example, because of a connection failure), the record stays with
-    RevenueCat under its rules.</li>
+    <li><strong>LiveKit</strong> (voice connection): during a conversation, audio and the text of utterances pass through it in real time; the account number, room names and session metadata, including the teacher’s notes, stay with LiveKit under its rules.</li>
+    <li>Speech recognition and synthesis services (<strong>Soniox</strong>, <strong>Deepgram</strong>, <strong>Microsoft Azure</strong>), pronunciation assessment (<strong>Microsoft Azure</strong> — voice recordings from tasks; Microsoft does not store them), the teacher’s replies and exercise checking (<strong>Google Gemini</strong> — utterances, exercise answers, the teacher’s notes) — under those services’ rules. Your email address is never sent to them. During a conversation, audio is streamed in real time.</li>
+    <li><strong>Resend</strong> (emails from the app): your email address and the text of the emails; Resend keeps the email log for 30 days.</li>
+    <li><strong>Expo</strong> (app updates, from version 1.0.1): a random installation identifier, details from the update request and the IP address. They are not linked to your account, so they cannot be found or deleted by your account number; Expo keeps them under its own rules.</li>
+    <li><strong>RevenueCat</strong> (subscription tracking): the user identifier (a random uuid, not your email) and purchase details from the store. When you delete your account, we ask RevenueCat to delete the customer record, and it processes this asynchronously on its side; if the request does not get through (for example, because of a connection failure), the record stays with RevenueCat under its rules.</li>
   </ul>
-  <p>Provider roles and processing regions — see section 2 of the <a href="en.html">privacy
-  policy</a>.</p>
+  <p>Provider roles and processing regions — see section 2 of the <a href="en.html">privacy policy</a>.</p>
 
   <h2>6. Purchases and subscriptions</h2>
-  <p class="note"><strong>Deleting your account does not cancel the store subscription</strong>:
-  cancel it yourself in Google Play (or the App Store), otherwise charges will continue. Minutes,
-  purchase history in our database and subscription events are deleted with the account; we ask
-  RevenueCat to delete the customer record (processed asynchronously on their side). If you bought
-  minutes or a subscription through the App Store, Google Play or a payment service (for example,
-  an activation code), the purchase history is kept by them under their rules — we cannot delete
-  it. More about purchases — see section 3 of the <a href="en.html">privacy policy</a>.</p>
+  <p class="note"><strong>Deleting your account does not cancel the store subscription</strong>: cancel it yourself in Google Play or the App Store, otherwise charges will continue. Minutes, purchase history in our database and subscription events are deleted with the account; we ask RevenueCat to delete the customer record (processed asynchronously on their side). Purchase history in the App Store and Google Play is kept by them under their rules — we cannot delete it. More about purchases — see section 3 of the <a href="en.html">privacy policy</a>.</p>
 
   <h2>7. Contact</h2>
-  <p>Questions about deletion and data: <strong>hikmalogic@gmail.com</strong>.
-  How we process data — see the <a href="en.html">privacy policy</a>.</p>
+  <p>Questions about deletion and data: <strong>hikmalogic@gmail.com</strong>. How we process data — see the <a href="en.html">privacy policy</a>.</p>
 
   <footer>
-    Muallim — AI Arabic (fusha) teacher · Individual developer ·
+    Muzna — AI Arabic (fusha) teacher ·
+    Individual developer ·
     <a href="en.html">Privacy policy</a> ·
     <a href="account-deletion.html">Русская версия</a>
   </footer>
