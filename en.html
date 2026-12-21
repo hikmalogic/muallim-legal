@@ -166,7 +166,7 @@
     <li><strong>LiveKit</strong> — real-time voice transport between the app and the teacher; audio is not stored; service data is processed in the USA;</li>
     <li><strong>Soniox</strong> — speech recognition (voice → text) in lessons of the «Учёба» (Study) section; processed in the USA; audio is not stored;</li>
     <li><strong>Deepgram</strong> — speech recognition on the «Разговор» (Talk) tab, in phonetic drills (repeating sounds and syllables after the teacher) and as a fallback when Soniox is unavailable; participation in Deepgram's model improvement program is turned off for our account — your voice is not used to train their models;</li>
-    <li><strong>Azure Speech</strong> (Microsoft) — the teacher's speech synthesis (text → voice) and pronunciation assessment in tasks (the voice recording and the task's reference text); Germany region; Microsoft does not store pronunciation task data;</li>
+    <li><strong>Azure Speech</strong> (Microsoft) — the teacher's speech synthesis (text → voice; Germany region) and pronunciation assessment in tasks (the voice recording and the task's reference text; Germany and Singapore regions); Microsoft does not store pronunciation task data;</li>
     <li><strong>Gemini</strong> (Google) — the teacher's replies, checking your written and spoken exercise answers (the answer text) and the teacher's notes about lessons. We use Gemini on a paid tier: your requests are not used to train models and are retained for a limited time for abuse prevention;</li>
     <li><strong>Hetzner</strong> — hosting of our voice teacher server (Germany): lesson utterances pass through the server, and its log is kept there (section 1).</li>
   </ul>
@@ -186,13 +186,13 @@
   <p>To prevent the newcomer's free minutes from being claimed repeatedly, when they are granted we store a <strong>one-way key</strong> of your email address: an HMAC digest of the normalized address with a server-side secret. The address cannot be recovered from this key and it cannot be used to contact you; it only answers the question "were these minutes already granted". The key is kept for 24 months after the grant and <strong>is not deleted when the account is deleted</strong> (otherwise the protection would be meaningless). The legal basis is our legitimate interest in preventing abuse. We also keep a list of disposable email domains (containing none of your data) and apply daily limits on minutes.</p>
 
   <h2>4. Where data is stored</h2>
-  <p>Accounts, transcripts of «Учёба» (Study) lessons, learning progress, task results, minutes and subscription details are stored in a Supabase database hosted in the Singapore region. The voice teacher server log is kept on our server in Germany (Hetzner); the retention period is in section 1. The providers in sections 2 and 3 process data in their own regions: LiveKit, Soniox and Expo in the USA (Expo also via a global content delivery network), Azure Speech in Germany; Resend sends emails from the EU (Ireland). All data is transferred over encrypted connections (HTTPS/TLS).</p>
+  <p>Accounts, transcripts of «Учёба» (Study) lessons, learning progress, task results, minutes and subscription details are stored in a Supabase database hosted in the Singapore region. The voice teacher server log is kept on our server in Germany (Hetzner); the retention period is in section 1. The providers in sections 2 and 3 process data in their own regions: LiveKit, Soniox and Expo in the USA (Expo also via a global content delivery network), Azure Speech in Germany and Singapore; Resend sends emails from the EU (Ireland). All data is transferred over encrypted connections (HTTPS/TLS).</p>
 
   <h2>5. What we do not do</h2>
   <ul>
     <li>We <strong>do not sell</strong> your data or share it with third parties for advertising.</li>
     <li>We do not show ads and do not use advertising trackers.</li>
-    <li>Your voice and lesson texts are not used to train models: we use Gemini and Azure Speech on paid tiers, Azure does not store pronunciation task data, Deepgram's model improvement program is turned off for our account, and Soniox and LiveKit do not store audio.</li>
+    <li>Your voice and lesson texts are not used to train models: we use Gemini and Azure speech synthesis on paid tiers, Azure does not store pronunciation task data, Deepgram's model improvement program is turned off for our account, and Soniox and LiveKit do not store audio.</li>
     <li>We do not collect any data beyond what is listed in section 1.</li>
   </ul>
 
@@ -205,7 +205,7 @@
 
   <h2>8. Changes to this policy</h2>
   <p>If this policy changes, we update this page and show the revision date at its top. We additionally announce material changes — new types of data, new processing purposes or new recipients of data — in the app or by email to your account address.</p>
-  <p>Revision of December 21, 2026: the app is now called Muzna; added Expo (app updates, from version 1.0.1) and Resend (emails), the voice teacher server (Hetzner, Germany) and its log retention; clarified where transcripts of «Учёба» (Study) lessons and «Разговор» (Talk) conversations are kept and what is stored for pronunciation tasks (assessment in the Germany region only); added vocabulary error reports, sign-in sessions, technical logs and emails you send us to the data table; the display name is used only within the app and is not sent to providers.</p>
+  <p>Revision of December 21, 2026: the app is now called Muzna; added Expo (app updates, from version 1.0.1) and Resend (emails), the voice teacher server (Hetzner, Germany) and its log retention; clarified where transcripts of «Учёба» (Study) lessons and «Разговор» (Talk) conversations are kept and what is stored for pronunciation tasks; added vocabulary error reports, sign-in sessions, technical logs and emails you send us to the data table; the display name is used only within the app and is not sent to providers.</p>
   <p>Revision of October 23, 2026: updated list of voice processing providers, with their regions; added purchases, subscription and free minutes (new section 3) and new rows in the data table; the app is for users aged 18 and over.</p>
 
   <h2>9. Contact</h2>
