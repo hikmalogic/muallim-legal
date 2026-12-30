@@ -29,9 +29,10 @@
     .meta { color: #5b6d64; font-size: 14px; margin: 0; }
     h2 { font-size: 19px; margin-top: 32px; color: #064E3B; }
     h3 { font-size: 16px; margin: 20px 0 4px; color: #064E3B; }
-    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
     th, td { border: 1px solid #cfe0d8; padding: 8px 10px; text-align: left; vertical-align: top; }
     th { background: #eaf3ef; }
+    @media (max-width: 600px) { table { table-layout: fixed; font-size: 13px; } th, td { padding: 6px; } }
     ul, ol { padding-left: 22px; }
     li { margin-bottom: 6px; }
     a { color: #0a6e54; }
@@ -44,7 +45,7 @@
   <header>
     <span class="lang"><a href="index.html">Русская версия</a></span>
     <h1>Muzna — Privacy Policy</h1>
-    <p class="meta">Effective date: July 23, 2026 · Revised December 21, 2026 — see section 8 for what changed.</p>
+    <p class="meta">Effective date: July 23, 2026 · Revised December 30, 2026 — see section 8 for what changed · Revised December 21, 2026 — the previous version</p>
   </header>
 
   <p>Muzna is a mobile app for Android and iOS for practicing spoken Modern Standard Arabic (fusha) with an AI teacher. The app was previously called Mudarris, and before that Muallim; it is the same app. It is developed and maintained by an individual developer, Rashid Kutuzov (Hikmalogic), Republic of Kazakhstan ("we", "the developer"). This page describes what data the app processes, why, and where it is stored.</p>
@@ -53,18 +54,33 @@
   <table>
     <tr><th>Data</th><th>Purpose</th><th>Where it is stored and for how long</th></tr>
     <tr>
-      <td>Email address and password</td>
-      <td>Account registration and sign-in (authentication), emails for sign-in and password reset</td>
-      <td>Supabase, while the account exists; the password is stored only as a cryptographic hash. Emails are sent by the Resend service (section 2)</td>
+      <td>Email address; password, if you signed up with email</td>
+      <td>Account registration and sign-in (authentication), emails for sign-in and password reset, account notifications</td>
+      <td>Supabase, while the account exists; the password is stored only as a cryptographic hash. If you sign in only with Google or Apple, the account has no password. Emails are sent by the Resend service (section 2)</td>
+    </tr>
+    <tr>
+      <td>If you signed in with Google or connected it: your Google account identifier, email address, name, a link to your profile photo; for work and school accounts, the organization’s domain</td>
+      <td>Signing in and confirming account deletion; the name is used to address you. The app does not use the photo link or the domain: Google sends them along with the rest</td>
+      <td>Supabase, while the account exists</td>
+    </tr>
+    <tr>
+      <td>If you signed in with Apple or connected it: your Apple user identifier; your email address or, if you hid it, the address Apple uses to forward emails to you; your name, only when you first give consent</td>
+      <td>Signing in and confirming account deletion; the name is used to address you</td>
+      <td>Supabase, while the account exists</td>
     </tr>
     <tr>
       <td>Display name (optional)</td>
-      <td>Addressing you in the app: the greeting on the «Разговор» (Talk) tab and on «Профиль» (Profile)</td>
-      <td>Supabase, while the account exists. Not sent to the teacher or to the lesson providers (section 2)</td>
+      <td>Addressing you in the app: the greeting on the “Talk” («Разговор») tab and on “Profile” («Профиль»)</td>
+      <td>Supabase, while the account exists. You enter it yourself; if the field is empty when you sign in with Google or Apple, it is filled with the name they gave us. You can change it in “Profile”. Not sent to the teacher or to the lesson providers (section 2)</td>
     </tr>
     <tr>
-      <td>Selected language level</td>
+      <td>Selected level of Arabic</td>
       <td>So that the teacher speaks to you at your level</td>
+      <td>Supabase, while the account exists</td>
+    </tr>
+    <tr>
+      <td>The language of the app and of explanations, Russian or English; records of choosing it: the old and the new language, when and where it was chosen</td>
+      <td>So that the app and the teacher explain things in a language you understand</td>
       <td>Supabase, while the account exists</td>
     </tr>
     <tr>
@@ -73,7 +89,7 @@
       <td>Streamed to processing providers in real time (section 2); we do not store audio recordings</td>
     </tr>
     <tr>
-      <td>Voice recording in a pronunciation task («Повторите за диктором» — Repeat after the speaker, «Различите на слух» — Tell the sounds apart, «Прочитайте вслух» — Read aloud), up to 30 seconds</td>
+      <td>Voice recording in a pronunciation task (“Repeat after the speaker”, “Tell the sounds apart”, “Read aloud”), up to 30 seconds</td>
       <td>Pronunciation assessment</td>
       <td>Sent through our server function (Supabase) to Azure Speech together with the task's reference text (section 2). The recording is not stored — neither by us nor by Microsoft</td>
     </tr>
@@ -88,12 +104,12 @@
       <td>Supabase, while the account exists; the answer text is sent to the Gemini model for checking (section 2)</td>
     </tr>
     <tr>
-      <td>Transcripts of voice lessons in the «Учёба» (Study) section («Спросить учителя» — Ask the teacher, the chapter dialogue with the teacher, exams, level placement): your utterances and the teacher's</td>
+      <td>Transcripts of voice lessons in the “Study” («Учёба») section (“Ask the teacher”, the chapter dialogue with the teacher, exams, level placement): your utterances and the teacher's</td>
       <td>Lesson history, checking and progress tracking, the teacher's notes</td>
       <td>Supabase, together with the lesson attempt, while the account exists</td>
     </tr>
     <tr>
-      <td>The voice teacher server log: utterances from lessons and conversations with the account number, without your email address. Transcripts of conversations on the «Разговор» (Talk) tab are kept only here: they are not written to the database, and no teacher's notes are made from them</td>
+      <td>The voice teacher server log: utterances from lessons and conversations with the account ID, without your email address. Transcripts of conversations on the “Talk” («Разговор») tab are kept only here: they are not written to the database, and no teacher's notes are made from them</td>
       <td>Running the service, finding and fixing errors</td>
       <td>Our server at the hosting provider Hetzner (Germany). Entries stay in the current log file until it is replaced by a new one (when it reaches 50 MB or when the server is updated), plus 30 days after that; then the file is deleted automatically. So some entries may be kept longer than 30 days</td>
     </tr>
@@ -103,7 +119,7 @@
       <td>Supabase, while the account exists</td>
     </tr>
     <tr>
-      <td>The teacher's notes about lessons in the «Учёба» (Study) section (the teacher's memory)</td>
+      <td>The teacher's notes about lessons in the “Study” («Учёба») section (the teacher's memory)</td>
       <td>So that the teacher takes past lessons into account</td>
       <td>Supabase, while the account exists; the notes are prepared by the Gemini model (section 2)</td>
     </tr>
@@ -120,7 +136,7 @@
     <tr>
       <td>User identifier in RevenueCat (a random uuid, not your email)</td>
       <td>Subscription tracking (section 3)</td>
-      <td>RevenueCat; it is the same as your account number with us</td>
+      <td>RevenueCat; it is the same as your account ID with us</td>
     </tr>
     <tr>
       <td>App store country (approximate location: country)</td>
@@ -128,12 +144,12 @@
       <td>Supabase, while the account exists; it comes from the store via the app and RevenueCat</td>
     </tr>
     <tr>
-      <td>One-way key of your email address (HMAC), when free minutes are granted</td>
+      <td>One-way keys (HMAC) of your email address and of your Google and Apple identifiers, if you were granted free minutes</td>
       <td>Preventing free minutes from being granted again (section 3)</td>
       <td>Supabase, 24 months; not deleted when the account is deleted</td>
     </tr>
     <tr>
-      <td>Your reports of errors in the vocabulary: the word, your comment, the date and the account number</td>
+      <td>Your reports of errors in the vocabulary: the word, your comment, the date and the account ID</td>
       <td>Fixing learning materials</td>
       <td>Supabase, while the account exists</td>
     </tr>
@@ -150,12 +166,12 @@
     <tr>
       <td>From version 1.0.1: a random app installation identifier and details from the update request (platform and OS version, app version, update channel and update identifiers); the server sees the connection's IP address</td>
       <td>Delivering app code updates (EAS Update)</td>
-      <td>Expo (section 2); not stored by us. Not linked to your account: your email, voice, lesson texts and account data are not part of these requests</td>
+      <td>Expo (section 2); not stored by us. We do not link it to your account: your email, voice, lesson texts and account data are not part of these requests</td>
     </tr>
     <tr>
-      <td>Emails you send us, including from the app («Профиль» → «Помощь», Profile → Help): your address, the message and the details the app fills into the draft — app version and build number, platform and OS version, account number (not your email), time</td>
+      <td>Emails you send us, including from the app (“Profile” → “Help”, «Профиль» → «Помощь»): your address, the message and the details the app fills into the draft — app version and build number, platform and OS version, account ID (not your email), time</td>
       <td>Replying to you and investigating the problem</td>
-      <td>Our mailbox (Gmail, Google), for as long as needed to handle your request. The app does not send emails by itself: you see the draft, can edit it and send it yourself from your own address</td>
+      <td>Our mailbox (Gmail, Google), for as long as needed to handle your request. The app does not send emails by itself: you see the draft, can edit it and send it yourself from your own mail app</td>
     </tr>
   </table>
 
@@ -164,16 +180,17 @@
   <h3>Lessons and conversations with the teacher</h3>
   <ul>
     <li><strong>LiveKit</strong> — real-time voice transport between the app and the teacher; audio is not stored; service data is processed in the USA;</li>
-    <li><strong>Soniox</strong> — speech recognition (voice → text) in lessons of the «Учёба» (Study) section; processed in the USA; audio is not stored;</li>
-    <li><strong>Deepgram</strong> — speech recognition on the «Разговор» (Talk) tab, in phonetic drills (repeating sounds and syllables after the teacher) and as a fallback when Soniox is unavailable; participation in Deepgram's model improvement program is turned off for our account — your voice is not used to train their models;</li>
+    <li><strong>Soniox</strong> — speech recognition (voice → text) in lessons of the “Study” («Учёба») section; processed in the USA; audio is not stored;</li>
+    <li><strong>Deepgram</strong> — speech recognition on the “Talk” («Разговор») tab, in phonetic drills (repeating sounds and syllables after the teacher) and as a fallback when Soniox is unavailable; participation in Deepgram's model improvement program is turned off for our account — your voice is not used to train their models;</li>
     <li><strong>Azure Speech</strong> (Microsoft) — the teacher's speech synthesis (text → voice; Germany region) and pronunciation assessment in tasks (the voice recording and the task's reference text; Germany and Singapore regions); Microsoft does not store pronunciation task data;</li>
     <li><strong>Gemini</strong> (Google) — the teacher's replies, checking your written and spoken exercise answers (the answer text) and the teacher's notes about lessons. We use Gemini on a paid tier: your requests are not used to train models and are retained for a limited time for abuse prevention;</li>
     <li><strong>Hetzner</strong> — hosting of our voice teacher server (Germany): lesson utterances pass through the server, and its log is kept there (section 1).</li>
   </ul>
-  <p>We send lesson providers only what a lesson needs: audio and the text of utterances, exercise answers, your level and the teacher's notes, and technical account and session identifiers. We do not send them your email address, password or display name; your name reaches them only if you say it yourself in a conversation.</p>
+  <p>We send lesson providers only what a lesson needs: audio and the text of utterances, exercise answers, your level, the language of explanations and the teacher's notes, and technical account and session identifiers. We do not send them your email address, password, display name or anything we received from Google and Apple at sign-in; your name reaches them only if you say it yourself in a conversation.</p>
   <h3>Service providers</h3>
   <ul>
     <li><strong>Supabase</strong> — database, sign-in and server functions; the database is hosted in the Singapore region (section 4);</li>
+    <li><strong>Google and Apple as sign-in services</strong> — only if you chose to sign in this way. The sign-in window is shown by the service itself; what it learns about you and your device — for example, your IP address and, for Google, your phone number if your Google account needs it to sign in — is described in its own privacy policy. The service gives us what is listed in section 1. We never see your Google or Apple password. We do not send the sign-in service your lessons, progress or other data of your Muzna account. The app contacts it in two more cases: when you use it to confirm account deletion, and when the app removes Muzna’s access to it after deletion. If Apple sign-in opens in a browser (as it does on Android), Apple’s response passes through our server function in Supabase, which does not store it;</li>
     <li><strong>Resend</strong> — sending the sign-in service's emails (codes, password reset, account notifications): it receives the recipient's address and the email text. Emails are sent from the EU region (Ireland); the company is based in the USA; Resend keeps the email log, including the email text, for 30 days. We do not track email opens or link clicks;</li>
     <li><strong>Expo</strong> (650 Industries, Inc., USA) — delivery of app code updates (EAS Update), from version 1.0.1. On launch the app asks Expo's servers whether a newer version of its code and assets exists; the request carries the platform and OS version, the app (runtime) version, the update channel, the IDs of the installed and embedded updates and a random per-installation identifier Expo uses to count updated installs; the server sees the connection's IP address. Voice, lesson texts, email and account data are not sent. Processed in the USA and via a global CDN; Expo participates in the EU-U.S. Data Privacy Framework;</li>
     <li><strong>RevenueCat</strong> — subscription tracking (section 3).</li>
@@ -183,10 +200,10 @@
   <h3>Purchases and subscription</h3>
   <p>The subscription is bought and paid for in the app store — Google Play or the App Store. Only the store sees your card details; we never receive them. Receipts are verified by the store. To keep track of subscriptions we use RevenueCat: it receives your in-app user identifier (a random uuid, not your email) and purchase details from the store. From RevenueCat we receive subscription events (purchase, renewal, plan change, cancellation, expiration, billing issue, refund, transfer and others) with store transaction identifiers, period dates, currency and price in the purchase currency, as well as the store country or approximate location (country). The app itself also tells us the store country on your device. The plan's minute allowance depends on the country and the purchase currency, and the free-minute allowance on the country. Events are kept for up to 90 days and are erased when the account is deleted; subscription details (plan, period, status) and the store country are kept while the account exists. Managing and cancelling the subscription happens in the store.</p>
   <h3>Free minutes and abuse prevention</h3>
-  <p>To prevent the newcomer's free minutes from being claimed repeatedly, when they are granted we store a <strong>one-way key</strong> of your email address: an HMAC digest of the normalized address with a server-side secret. The address cannot be recovered from this key and it cannot be used to contact you; it only answers the question "were these minutes already granted". The key is kept for 24 months after the grant and <strong>is not deleted when the account is deleted</strong> (otherwise the protection would be meaningless). The legal basis is our legitimate interest in preventing abuse. We also keep a list of disposable email domains (containing none of your data) and apply daily limits on minutes.</p>
+  <p>To prevent the newcomer's free minutes from being claimed repeatedly, we store <strong>one-way keys</strong>: one of your email address and one of each identifier, Google and Apple, that you sign in with. A key is an HMAC digest with a server-side secret. The address or identifier cannot be recovered from it, and it cannot be used to contact you; it only answers the question "were these minutes already granted". The keys are created when the minutes are granted or when a repeated grant is refused; the key of a sign-in service you connected later is added when you delete the account in the app. The keys are kept for 24 months after the minutes were granted and <strong>are not deleted when the account is deleted</strong> (otherwise the protection would be meaningless). The legal basis is our legitimate interest in preventing abuse. We also keep a list of disposable email domains (containing none of your data) and apply daily limits on minutes.</p>
 
   <h2>4. Where data is stored</h2>
-  <p>Accounts, transcripts of «Учёба» (Study) lessons, learning progress, task results, minutes and subscription details are stored in a Supabase database hosted in the Singapore region. The voice teacher server log is kept on our server in Germany (Hetzner); the retention period is in section 1. The providers in sections 2 and 3 process data in their own regions: LiveKit, Soniox and Expo in the USA (Expo also via a global content delivery network), Azure Speech in Germany and Singapore; Resend sends emails from the EU (Ireland). All data is transferred over encrypted connections (HTTPS/TLS).</p>
+  <p>Accounts, transcripts of “Study” («Учёба») lessons, learning progress, task results, minutes and subscription details are stored in a Supabase database hosted in the Singapore region. The voice teacher server log is kept on our server in Germany (Hetzner); the retention period is in section 1. The providers in sections 2 and 3 process data in their own regions: LiveKit, Soniox and Expo in the USA (Expo also via a global content delivery network), Azure Speech in Germany and Singapore; Resend sends emails from the EU (Ireland). All data is transferred over encrypted connections (HTTPS/TLS).</p>
 
   <h2>5. What we do not do</h2>
   <ul>
@@ -197,19 +214,20 @@
   </ul>
 
   <h2>6. Account and data deletion</h2>
-  <p>You can delete your account and associated data right in the app: the «Профиль» (Profile) tab → «Удалить аккаунт…» (Delete account…); your password and a confirmation word are required, and deletion happens immediately. Without the app, email the contact address below from the address your account is registered with: we will send a confirmation code to the account address and delete the data no later than 30 days after your reply with the code. What is deleted, what is kept and why — see the <a href="account-deletion-en.html">Account deletion</a> page.</p>
-  <p>When you delete your account, your data is erased, including minutes, purchase history in our database and subscription events; we also ask RevenueCat to delete your customer record (processed asynchronously on their side). <strong>Deleting the account does not cancel the store subscription</strong>: cancel it yourself in Google Play or the App Store, otherwise charges will continue. The one-way email key from section 3 is kept for 24 months, and voice teacher server log entries are deleted on the schedule in section 1.</p>
+  <p>You can delete your account and associated data right in the app: the “Profile” tab → “Delete account…” («Профиль» → «Удалить аккаунт…»). You type a confirmation word and confirm that the account is yours: with your password, with Google or with Apple. Deletion happens immediately. Without the app, email the contact address below from your account address: we will send a confirmation code to the account address and delete the data no later than 30 days after your reply with the code. If Apple hid your email, write from any address and include your account ID from “Profile” → “Help”. What is deleted, what is kept and why — see the <a href="account-deletion-en.html">Account deletion</a> page.</p>
+  <p>When you delete your account, your data is erased, including minutes, purchase history in our database and subscription events; we also ask RevenueCat to delete your customer record (processed asynchronously on their side). <strong>Deleting the account does not cancel the store subscription</strong>: cancel it yourself in Google Play or the App Store, otherwise charges will continue. The one-way keys from section 3 are kept for 24 months, and voice teacher server log entries are deleted on the schedule in section 1.</p>
 
   <h2>7. Age</h2>
   <p>The app is intended for users aged 18 and over. If you are under 18, do not sign up; we delete a minor's account upon request.</p>
 
   <h2>8. Changes to this policy</h2>
   <p>If this policy changes, we update this page and show the revision date at its top. We additionally announce material changes — new types of data, new processing purposes or new recipients of data — in the app or by email to your account address.</p>
-  <p>Revision of December 21, 2026: the app is now called Muzna; added Expo (app updates, from version 1.0.1) and Resend (emails), the voice teacher server (Hetzner, Germany) and its log retention; clarified where transcripts of «Учёба» (Study) lessons and «Разговор» (Talk) conversations are kept and what is stored for pronunciation tasks; added vocabulary error reports, sign-in sessions, technical logs and emails you send us to the data table; the display name is used only within the app and is not sent to providers.</p>
+  <p>Revision of December 30, 2026: you can sign in with Google and Apple — added the data that comes from them and the sign-in services themselves; account deletion is confirmed with a password, with Google or with Apple; if Apple hid your email, you can request deletion by email using your account ID; the one-way keys that protect free minutes are also created from Google and Apple identifiers; added the language of the app and of explanations.</p>
+  <p>Revision of December 21, 2026: the app is now called Muzna; added Expo (app updates, from version 1.0.1) and Resend (emails), the voice teacher server (Hetzner, Germany) and its log retention; clarified where transcripts of “Study” («Учёба») lessons and “Talk” («Разговор») conversations are kept and what is stored for pronunciation tasks; added vocabulary error reports, sign-in sessions, technical logs and emails you send us to the data table; the display name is used only within the app and is not sent to providers.</p>
   <p>Revision of October 23, 2026: updated list of voice processing providers, with their regions; added purchases, subscription and free minutes (new section 3) and new rows in the data table; the app is for users aged 18 and over.</p>
 
   <h2>9. Contact</h2>
-  <p>For privacy questions and data deletion requests: <strong>hikmalogic@gmail.com</strong>. You can also write to us from the app: «Профиль» → «Помощь» (Profile → Help).</p>
+  <p>For privacy questions and data deletion requests: <strong>hikmalogic@gmail.com</strong>. You can also write to us from the app: “Profile” → “Help” («Профиль» → «Помощь»).</p>
 
   <footer>
     Muzna — AI Arabic (fusha) teacher ·
